@@ -1,0 +1,118 @@
+import React from 'react';
+import { useCountry } from '../contexts/CountryContext';
+import './WeatherInfoCards.css';
+
+const WeatherInfoCards: React.FC = () => {
+  const { countryData, weatherData, forecastData, loading, weatherLoading } = useCountry();
+
+  const getWeatherDescription = (weatherMain: string, temp: number, humidity: number) => {
+    const descriptions = {
+      'Clear': `Perfect sunny day with clear skies and ${temp > 25 ? 'warm' : 'pleasant'} temperatures. Great weather for outdoor activities!`,
+      'Clouds': `Partly cloudy skies with ${temp > 20 ? 'comfortable' : 'cool'} conditions. Some clouds may bring occasional shade.`,
+      'Rain': `Rainy weather with ${humidity > 70 ? 'high humidity' : 'moderate humidity'}. Don't forget your umbrella!`,
+      'Snow': `Snowy conditions with freezing temperatures. Bundle up and stay warm in this winter weather.`,
+      'Thunderstorm': `Stormy weather with thunder and lightning. Stay indoors and avoid outdoor activities.`,
+      'Mist': `Misty conditions with reduced visibility. Drive carefully and use headlights.`,
+      'Fog': `Foggy weather limiting visibility. Take extra precautions when traveling.`,
+      'Drizzle': `Light drizzle with ${humidity > 75 ? 'high humidity' : 'moderate humidity'}. A gentle rain is falling.`,
+      'Haze': `Hazy conditions with reduced air quality. Consider limiting outdoor activities.`
+    };
+    
+    return descriptions[weatherMain as keyof typeof descriptions] || 
+           `Current weather conditions with ${temp > 25 ? 'warm' : temp < 15 ? 'cool' : 'mild'} temperatures.`;
+  };
+
+  if (loading) {
+    return (
+      <div className="weather-info-cards">
+        <div className="info-card thursday-forecast">
+          <h4>Thursday</h4>
+          <p>Loading...</p>
+          <div className="temperature">22°C</div>
+        </div>
+        
+        <div className="info-card wind-graph">
+          <h4>Wind</h4>
+          <div className="wind-bars">
+            <div className="wind-bar">
+              <span className="wind-icon">→</span>
+              <span className="wind-speed">11 mph</span>
+            </div>
+            <div className="wind-bar">
+              <span className="wind-icon">→</span>
+              <span className="wind-speed">13 mph</span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="info-card rain-alert">
+          <div className="alert-icon">🌧️</div>
+          <div className="alert-content">
+            <h4>Loading...</h4>
+            <p>Minimum Temperature 15°C</p>
+          </div>
+        </div>
+        
+        <div className="info-card dashboard-info">
+          <h4>Weather Dashboard</h4>
+          <p className="info-text">
+            Loading current weather conditions and generating personalized weather insights for you.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const capital = countryData?.capital?.[0] || 'Karachi';
+  const countryName = countryData?.name?.common || 'Pakistan';
+  
+  // Get current weather data
+  const currentTemp = weatherData?.main?.temp || 22;
+  const currentWindSpeed = weatherData?.wind?.speed || 11;
+  const currentHumidity = weatherData?.main?.humidity || 66;
+  const weatherMain = weatherData?.weather?.[0]?.main || 'Clear';
+  
+  // Get current date
+  const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+
+  return (
+    <div className="weather-info-cards">
+      <div className="info-card thursday-forecast">
+        <h4>{currentDate}</h4>
+        <p>{capital}, {countryName}</p>
+        <div className="temperature">{weatherLoading ? '...' : Math.round(currentTemp)}°C</div>
+      </div>
+      
+      <div className="info-card wind-graph">
+        <h4>Wind</h4>
+        <div className="wind-bars">
+          <div className="wind-bar">
+            <span className="wind-icon">→</span>
+            <span className="wind-speed">{weatherLoading ? '...' : Math.round(currentWindSpeed * 3.6)} km/h</span>
+          </div>
+          <div className="wind-bar">
+            <span className="wind-icon">→</span>
+            <span className="wind-speed">{weatherLoading ? '...' : Math.round(currentWindSpeed * 3.6 * 1.2)} km/h</span>
+          </div>
+        </div>
+      </div>
+      
+      <div className="info-card rain-alert">
+        <div className="alert-icon">{weatherMain === 'Rain' ? '🌧️' : '☁️'}</div>
+        <div className="alert-content">
+          <h4>{weatherMain === 'Rain' ? 'Heavy Rain' : 'Weather Alert'} in {capital}</h4>
+          <p>Humidity: {weatherLoading ? '...' : currentHumidity}%</p>
+        </div>
+      </div>
+      
+      <div className="info-card dashboard-info">
+        <h4>Weather Dashboard</h4>
+        <p className="info-text">
+          {weatherLoading ? 'Loading weather insights...' : getWeatherDescription(weatherMain, currentTemp, currentHumidity)}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default WeatherInfoCards;

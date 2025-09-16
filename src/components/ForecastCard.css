@@ -1,0 +1,97 @@
+.forecast-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+  flex: 1;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect removed */
+
+.forecast-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.forecast-header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.weather-icon {
+  font-size: 1.5rem;
+}
+
+.temperature-chart {
+  position: relative;
+}
+
+.chart-container {
+  width: 100%;
+  height: 120px;
+  margin-bottom: 0.5rem;
+}
+
+.temperature-line {
+  width: 100%;
+  height: 100%;
+}
+
+.temperature-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.temperature-labels span {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.temperature-labels span:hover {
+  background: rgba(255, 182, 193, 0.2);
+  border-color: rgba(255, 182, 193, 0.6);
+  box-shadow: 0 0 10px rgba(255, 182, 193, 0.3);
+  transform: translateY(-1px);
+}
+
+.temperature-labels span.selected-date {
+  background: rgba(255, 182, 193, 0.2);
+  border-color: rgba(255, 182, 193, 0.6);
+  color: white;
+  font-weight: 600;
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(255, 182, 193, 0.3);
+}
+
+/* X-axis date labels */
+.date-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+}
+
+/* Tooltip styles */
+.tooltip-bg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.tooltip-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+}

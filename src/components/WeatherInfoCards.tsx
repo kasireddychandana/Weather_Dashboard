@@ -3,7 +3,7 @@ import { useCountry } from '../contexts/CountryContext';
 import './WeatherInfoCards.css';
 
 const WeatherInfoCards: React.FC = () => {
-  const { countryData, weatherData, forecastData, loading, weatherLoading } = useCountry();
+  const { countryData, weatherData, loading, weatherLoading } = useCountry();
 
   const getWeatherDescription = (weatherMain: string, temp: number, humidity: number) => {
     const descriptions = {

@@ -27,7 +27,6 @@ const PrecipitationCard: React.FC = () => {
   // Generate weather description based on current conditions
   const getWeatherDescription = () => {
     const weatherMain = weatherData?.weather?.[0]?.main || 'Clear';
-    const temp = weatherData?.main?.temp || 20;
     
     if (weatherMain.toLowerCase() === 'rain') {
       return 'Expect moderate to heavy rainfall throughout the day with high humidity levels.';

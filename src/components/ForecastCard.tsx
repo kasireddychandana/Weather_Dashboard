@@ -27,7 +27,6 @@ const ForecastCard: React.FC = () => {
   };
 
   // Get current weather data
-  const currentTemp = weatherData?.main?.temp || 25;
   const currentWeatherMain = weatherData?.weather?.[0]?.main || 'Clear';
   
   // Generate 7-day forecast starting from tomorrow

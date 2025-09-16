@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
 interface Country {
   name: {
@@ -10,6 +10,8 @@ interface Country {
 interface WeatherData {
   main: {
     temp: number;
+    temp_min?: number;
+    temp_max?: number;
     humidity: number;
     pressure: number;
   };

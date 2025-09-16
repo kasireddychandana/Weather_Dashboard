@@ -1,5 +1,4 @@
 import React from 'react';
-import Sidebar from './Sidebar';
 import WeatherCard from './WeatherCard';
 import ForecastCard from './ForecastCard';
 import PrecipitationCard from './PrecipitationCard';
@@ -34,19 +33,16 @@ const DashboardContent: React.FC = () => {
 
   return (
     <div className="dashboard">
-      <Sidebar />
-      
       <div className="main-content">
         <div className="content-wrapper">
-          <WeatherCard />
-          
-          <div className="middle-section">
-            <ForecastCard />
-            <PrecipitationCard />
+          <div className="left-section">
+            <WeatherCard />
+            <WeatherInfoCards />
           </div>
           
           <div className="right-section">
-            <WeatherInfoCards />
+            <ForecastCard />
+            <PrecipitationCard />
           </div>
         </div>
       </div>
@@ -55,13 +51,13 @@ const DashboardContent: React.FC = () => {
         {/* Dynamic background elements based on weather */}
         {backgroundType === 'sunny' && (
           <>
-            <div className="sun-background">☀️</div>
+            <div className="sun-background"></div>
           </>
         )}
         
         {backgroundType === 'sunny-partly-cloudy' && (
           <>
-            <div className="sun-background">☀️</div>
+            <div className="sun-background"></div>
             <div className="cloud cloud-1">☁️</div>
             <div className="cloud cloud-2">☁️</div>
             <div className="cloud cloud-3">☁️</div>
@@ -77,7 +73,7 @@ const DashboardContent: React.FC = () => {
         
         {backgroundType === 'sunny-cloudy' && (
           <>
-            <div className="sun-background">☀️</div>
+            <div className="sun-background"></div>
             <div className="cloud cloud-1">☁️</div>
             <div className="cloud cloud-2">☁️</div>
             <div className="cloud cloud-3">☁️</div>

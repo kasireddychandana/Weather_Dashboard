@@ -4,9 +4,9 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 15px;
   padding: 1.5rem;
+  height: 600px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  margin-bottom: 1.5rem;
-  flex: 1;
+  margin-bottom: 0rem;
   color: white;
   transition: all 0.3s ease;
 }
@@ -18,6 +18,8 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
+  height: 40px;
+  min-height: 40px;
 }
 
 .forecast-header h3 {
@@ -29,6 +31,49 @@
 
 .weather-icon {
   font-size: 1.5rem;
+}
+
+.forecast-details {
+  margin-bottom: 1.5rem;
+}
+
+.forecast-description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1rem;
+  text-align: center;
+  text-transform: capitalize;
+  height: 20px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forecast-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 80px;
+  min-height: 80px;
+}
+
+.forecast-metric {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  justify-content: flex-start;
+}
+
+.metric-icon {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.metric-text {
+  font-weight: 500;
 }
 
 .temperature-chart {

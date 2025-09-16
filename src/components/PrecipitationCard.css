@@ -4,9 +4,9 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 15px;
   padding: 1.5rem;
+  height: 260px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   margin-bottom: 1.5rem;
-  flex: 1;
   color: white;
   transition: all 0.3s ease;
 }
@@ -14,7 +14,7 @@
 /* Hover effect removed */
 
 .precipitation-header h3 {
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.5rem 0;
   color: #fff;
   font-size: 1.1rem;
   font-weight: 600;
@@ -24,7 +24,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.5rem;
 }
 
 .precipitation-text {
@@ -51,10 +51,6 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: conic-gradient(
-    rgba(255, 182, 193,0.8) 0deg 288deg,
-    rgba(255, 255, 255, 0.2) 288deg 360deg
-  );
   display: flex;
   align-items: center;
   justify-content: center;

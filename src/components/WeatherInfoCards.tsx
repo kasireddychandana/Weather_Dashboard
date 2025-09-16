@@ -3,7 +3,7 @@ import { useCountry } from '../contexts/CountryContext';
 import './WeatherInfoCards.css';
 
 const WeatherInfoCards: React.FC = () => {
-  const { countryData, weatherData, loading, weatherLoading } = useCountry();
+  const { countryData, cityData, weatherData, loading, weatherLoading } = useCountry();
 
   const getWeatherDescription = (weatherMain: string, temp: number, humidity: number) => {
     const descriptions = {
@@ -63,13 +63,18 @@ const WeatherInfoCards: React.FC = () => {
     );
   }
 
-  const capital = countryData?.capital?.[0] || 'Karachi';
-  const countryName = countryData?.name?.common || 'Pakistan';
+  const cityName = cityData?.name || countryData?.capital?.[0] || 'Karachi';
+  const countryName = cityData?.country || countryData?.name?.common || 'Pakistan';
+  const locationType = cityData?.locationType;
   
   // Get current weather data
   const currentTemp = weatherData?.main?.temp || 22;
+  const feelsLike = weatherData?.main?.feels_like || currentTemp;
   const currentWindSpeed = weatherData?.wind?.speed || 11;
   const currentHumidity = weatherData?.main?.humidity || 66;
+  const pressure = weatherData?.main?.pressure || 1013;
+  const visibility = weatherData?.visibility || 10000;
+  const cloudiness = weatherData?.clouds?.all || 0;
   const weatherMain = weatherData?.weather?.[0]?.main || 'Clear';
   
   // Get current date
@@ -79,29 +84,44 @@ const WeatherInfoCards: React.FC = () => {
     <div className="weather-info-cards">
       <div className="info-card thursday-forecast">
         <h4>{currentDate}</h4>
-        <p>{capital}, {countryName}</p>
+        <p>
+          {cityName}
+          {locationType && (
+            <span className="location-type">
+              {locationType === 'city' ? ' 🏙️' : 
+               locationType === 'town' ? ' 🏘️' : 
+               locationType === 'village' ? ' 🏡' : ' 🏘️'}
+            </span>
+          )}
+          , {countryName}
+        </p>
         <div className="temperature">{weatherLoading ? '...' : Math.round(currentTemp)}°C</div>
       </div>
       
       <div className="info-card wind-graph">
-        <h4>Wind</h4>
+        <h4>Wind & Atmosphere</h4>
         <div className="wind-bars">
           <div className="wind-bar">
-            <span className="wind-icon">→</span>
+            <span className="wind-icon">💨</span>
             <span className="wind-speed">{weatherLoading ? '...' : Math.round(currentWindSpeed * 3.6)} km/h</span>
           </div>
           <div className="wind-bar">
-            <span className="wind-icon">→</span>
-            <span className="wind-speed">{weatherLoading ? '...' : Math.round(currentWindSpeed * 3.6 * 1.2)} km/h</span>
+            <span className="wind-icon">🌫️</span>
+            <span className="wind-speed">{weatherLoading ? '...' : Math.round(visibility / 1000)} km visibility</span>
+          </div>
+          <div className="wind-bar">
+            <span className="wind-icon">☁️</span>
+            <span className="wind-speed">{weatherLoading ? '...' : cloudiness}% clouds</span>
           </div>
         </div>
       </div>
       
       <div className="info-card rain-alert">
-        <div className="alert-icon">{weatherMain === 'Rain' ? '🌧️' : '☁️'}</div>
+        <div className="alert-icon">{weatherMain === 'Rain' ? '🌧️' : weatherMain === 'Snow' ? '❄️' : '☁️'}</div>
         <div className="alert-content">
-          <h4>{weatherMain === 'Rain' ? 'Heavy Rain' : 'Weather Alert'} in {capital}</h4>
-          <p>Humidity: {weatherLoading ? '...' : currentHumidity}%</p>
+          <h4>{weatherMain === 'Rain' ? 'Heavy Rain' : weatherMain === 'Snow' ? 'Snow Alert' : 'Weather Alert'} in {cityName}</h4>
+          <p>Humidity: {weatherLoading ? '...' : currentHumidity}% • Pressure: {weatherLoading ? '...' : pressure} hPa</p>
+          <p>Feels like: {weatherLoading ? '...' : Math.round(feelsLike)}°C</p>
         </div>
       </div>
       

@@ -22,7 +22,7 @@ const PrecipitationCard: React.FC = () => {
     : 66;
 
   // Calculate humidity percentage for the donut chart
-  const humidityPercentage = weatherData?.main?.humidity || 80;
+  //const humidityPercentage = weatherData?.main?.humidity || 80;
 
   // Generate weather description based on current conditions
   const getWeatherDescription = () => {
@@ -52,9 +52,17 @@ const PrecipitationCard: React.FC = () => {
         
         <div className="donut-chart">
           <div className="donut-chart-inner">
-            <div className="donut-chart-outer">
+            <div 
+              className="donut-chart-outer"
+              style={{
+                background: `conic-gradient(
+                  rgba(255, 182, 193, 0.8) 0deg ${precipitationProbability * 3.6}deg,
+                  rgba(255, 255, 255, 0.2) ${precipitationProbability * 3.6}deg 360deg
+                )`
+              }}
+            >
               <div className="donut-chart-center">
-                <span className="percentage">{weatherLoading ? '...' : humidityPercentage}%</span>
+                <span className="percentage">{weatherLoading ? '...' : precipitationProbability}%</span>
               </div>
             </div>
           </div>

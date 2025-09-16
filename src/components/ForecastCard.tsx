@@ -64,7 +64,11 @@ const ForecastCard: React.FC = () => {
         temp: dayTemp,
         minTemp,
         maxTemp,
-        weather: weatherMainForDay
+        weather: weatherMainForDay,
+        humidity: forecastItem?.main?.humidity || 60,
+        windSpeed: forecastItem?.wind?.speed || 5,
+        precipitation: forecastItem?.pop || 0,
+        description: forecastItem?.weather[0]?.description || 'Clear sky'
       });
     }
     
@@ -85,7 +89,13 @@ const ForecastCard: React.FC = () => {
     const tempRange = maxTemp - minTemp || 1;
     
     const points = weekData.map((day, index) => {
-      const x = 20 + (index * 40); // 7 points across the width
+      // Calculate x position to center data points over date labels
+      // SVG viewBox is 0 0 300 100, so we use 300 as total width
+     // const totalWidth = 300;
+      const startX = 20; // Start position (left margin)
+      const endX = 280; // End position (right margin)
+      const availableWidth = endX - startX; // 260
+      const x = startX + (availableWidth / (weekData.length - 1)) * index;
       const y = 80 - ((day.temp - minTemp) / tempRange) * 70;
       return `${x} ${y}`;
     }).join(' L ');
@@ -95,11 +105,14 @@ const ForecastCard: React.FC = () => {
 
   const generateAreaPath = (weekData: any[]) => {
     const path = generatePath(weekData);
-    return `${path} L 260 100 L 20 100 Z`;
+    const startX = 20;
+    const endX = 280;
+    return `${path} L ${endX} 100 L ${startX} 100 Z`;
   };
 
   // Handle day selection
   const handleDayClick = (index: number) => {
+    console.log('Day clicked:', index);
     setSelectedDayIndex(index);
   };
 
@@ -108,6 +121,26 @@ const ForecastCard: React.FC = () => {
       <div className="forecast-header">
         <h3>{selectedDay.day} {selectedDay.minTemp === selectedDay.maxTemp ? `${selectedDay.minTemp}°C` : `${selectedDay.minTemp}°C - ${selectedDay.maxTemp}°C`}</h3>
         <span className="weather-icon">{weatherIcon}</span>
+      </div>
+      
+      <div className="forecast-details">
+        <div className="forecast-description">
+          {selectedDay.description}
+        </div>
+        <div className="forecast-metrics">
+          <div className="forecast-metric">
+            <span className="metric-icon">💧</span>
+            <span className="metric-text">Humidity: {selectedDay.humidity}%</span>
+          </div>
+          <div className="forecast-metric">
+            <span className="metric-icon">💨</span>
+            <span className="metric-text">Wind: {Math.round(selectedDay.windSpeed * 3.6)} km/h</span>
+          </div>
+          <div className="forecast-metric">
+            <span className="metric-icon">🌧️</span>
+            <span className="metric-text">Precipitation: {Math.round(selectedDay.precipitation * 100)}%</span>
+          </div>
+        </div>
       </div>
       
       <div className="temperature-chart">
@@ -136,7 +169,13 @@ const ForecastCard: React.FC = () => {
               const maxTemp = Math.max(...temps);
               const minTemp = Math.min(...temps);
               const tempRange = maxTemp - minTemp || 1;
-              const x = 20 + (index * 40);
+              // Calculate x position to center data points over date labels
+              // SVG viewBox is 0 0 300 100, so we use 300 as total width
+             // const totalWidth = 300;
+              const startX = 20; // Start position (left margin)
+              const endX = 280; // End position (right margin)
+              const availableWidth = endX - startX; // 260
+              const x = startX + (availableWidth / (weekForecast.length - 1)) * index;
               const y = 80 - ((day.temp - minTemp) / tempRange) * 70;
               const isSelected = index === selectedDayIndex;
               
@@ -150,7 +189,11 @@ const ForecastCard: React.FC = () => {
                   stroke={isSelected ? "#fff" : "none"}
                   strokeWidth="2"
                   style={{ cursor: 'pointer' }}
-                  onClick={() => handleDayClick(index)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleDayClick(index);
+                  }}
                 />
               );
             })}
@@ -172,7 +215,11 @@ const ForecastCard: React.FC = () => {
               <span 
                 key={index} 
                 className={index === selectedDayIndex ? 'selected-date' : ''}
-                onClick={() => handleDayClick(index)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleDayClick(index);
+                }}
                 style={{ cursor: 'pointer' }}
               >
                 {day.dayNumber}

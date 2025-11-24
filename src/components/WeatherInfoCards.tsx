@@ -69,7 +69,6 @@ const WeatherInfoCards: React.FC = () => {
   
   // Get current weather data
   const currentTemp = weatherData?.main?.temp || 22;
-  const feelsLike = weatherData?.main?.feels_like || currentTemp;
   const currentWindSpeed = weatherData?.wind?.speed || 11;
   const currentHumidity = weatherData?.main?.humidity || 66;
   const pressure = weatherData?.main?.pressure || 1013;
@@ -88,7 +87,7 @@ const WeatherInfoCards: React.FC = () => {
           {cityName}
           {locationType && (
             <span className="location-type">
-              {locationType === 'city' ? ' 🏙️' : 
+              {locationType === 'city' ? '' : 
                locationType === 'town' ? ' 🏘️' : 
                locationType === 'village' ? ' 🏡' : ' 🏘️'}
             </span>
@@ -120,8 +119,8 @@ const WeatherInfoCards: React.FC = () => {
         <div className="alert-icon">{weatherMain === 'Rain' ? '🌧️' : weatherMain === 'Snow' ? '❄️' : '☁️'}</div>
         <div className="alert-content">
           <h4>{weatherMain === 'Rain' ? 'Heavy Rain' : weatherMain === 'Snow' ? 'Snow Alert' : 'Weather Alert'} in {cityName}</h4>
-          <p>Humidity: {weatherLoading ? '...' : currentHumidity}% • Pressure: {weatherLoading ? '...' : pressure} hPa</p>
-          <p>Feels like: {weatherLoading ? '...' : Math.round(feelsLike)}°C</p>
+          <p>Humidity: {weatherLoading ? '...' : currentHumidity}% Pressure: {weatherLoading ? '...' : pressure} hPa</p>
+          <p>Precipitation: {weatherLoading ? '...' : `${Math.round((weatherData?.pop || 0) * 100)}%`}</p>
         </div>
       </div>
       

@@ -64,7 +64,6 @@ const WeatherCard: React.FC = () => {
 
   // Use real weather data or fallback to default
   const currentTemp = weatherData?.main?.temp || 19;
-  const feelsLike = weatherData?.main?.feels_like || currentTemp;
   const weatherMain = weatherData?.weather?.[0]?.main || 'Clear';
   const weatherDescription = weatherData?.weather?.[0]?.description || 'Sunny/Partly Cloudy';
   const humidity = weatherData?.main?.humidity || 66;
@@ -102,7 +101,7 @@ const WeatherCard: React.FC = () => {
             {weatherLoading ? 'Loading...' : (cityData?.name || weatherData?.name || countryData?.capital?.[0] || 'Unknown Location')}
             {!weatherLoading && cityData?.locationType && (
               <span className="location-type">
-                {cityData.locationType === 'city' ? '🏙️' : 
+                {cityData.locationType === 'city' ? '' : 
                  cityData.locationType === 'town' ? '🏘️' : 
                  cityData.locationType === 'village' ? '🏡' : '🏘️'}
               </span>
@@ -134,9 +133,9 @@ const WeatherCard: React.FC = () => {
             <span className="metric-label">Wind</span>
             <span className="metric-value">{weatherLoading ? '...' : Math.round(windSpeed * 3.6)} km/h</span>
           </div>
-          <div className="metric-card feels-like">
-            <span className="metric-label">Feels Like</span>
-            <span className="metric-value">{weatherLoading ? '...' : Math.round(feelsLike)}°C</span>
+          <div className="metric-card precipitation">
+            <span className="metric-label">Precipitation</span>
+            <span className="metric-value">{weatherLoading ? '...' : `${Math.round((weatherData?.pop || 0) * 100)}%`}</span>
           </div>
           <div className="metric-card visibility">
             <span className="metric-label">Visibility</span>

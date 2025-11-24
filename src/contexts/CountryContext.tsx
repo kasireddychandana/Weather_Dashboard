@@ -244,10 +244,36 @@ export const CountryProvider: React.FC<CountryProviderProps> = ({ children }) =>
             // Convert country code to full country name
             // OpenWeatherMap returns ISO 3166-1 alpha-2 country codes
             const getCountryName = (countryCode: string) => {
+              console.log('🔍 Processing country code:', countryCode, 'Type:', typeof countryCode);
+              
+              if (!countryCode) return 'Unknown';
+              
+              // Convert to string and clean up any "0" characters
+              let cleanCountryCode = countryCode.toString();
+              console.log('📝 After toString:', cleanCountryCode);
+              
+              // Remove any trailing "0" characters
+              cleanCountryCode = cleanCountryCode.replace(/0+$/, '');
+              console.log('✂️ After removing trailing 0:', cleanCountryCode);
+              
+              // Remove any leading "0" characters
+              cleanCountryCode = cleanCountryCode.replace(/^0+/, '');
+              console.log('✂️ After removing leading 0:', cleanCountryCode);
+              
+              // If the result is empty or too short, try to extract just the letters
+              if (cleanCountryCode.length < 2) {
+                cleanCountryCode = countryCode.toString().replace(/[^A-Za-z]/g, '');
+                console.log('🔤 After extracting letters:', cleanCountryCode);
+              }
+              
+              // Ensure we have a valid 2-letter country code
+              const finalCountryCode = cleanCountryCode.length >= 2 ? cleanCountryCode.substring(0, 2).toUpperCase() : cleanCountryCode.toUpperCase();
+              console.log('🎯 Final country code:', finalCountryCode);
+              
               // Common country code mappings
               const countryCodeMap: { [key: string]: string } = {
                 'FR': 'France',
-                'IT': 'Italy', 
+                'IT': 'Italy',
                 'DK': 'Denmark',
                 'DE': 'Germany',
                 'ES': 'Spain',
@@ -299,20 +325,57 @@ export const CountryProvider: React.FC<CountryProviderProps> = ({ children }) =>
                 'DJ': 'Djibouti',
                 'SO': 'Somalia',
                 'ER': 'Eritrea',
-                'SS': 'South Sudan'
+                'SS': 'South Sudan',
+                'NL': 'Netherlands',
+                'BE': 'Belgium',
+                'CH': 'Switzerland',
+                'AT': 'Austria',
+                'SE': 'Sweden',
+                'NO': 'Norway',
+                'FI': 'Finland',
+                'PL': 'Poland',
+                'CZ': 'Czech Republic',
+                'HU': 'Hungary',
+                'RO': 'Romania',
+                'BG': 'Bulgaria',
+                'HR': 'Croatia',
+                'SI': 'Slovenia',
+                'SK': 'Slovakia',
+                'LT': 'Lithuania',
+                'LV': 'Latvia',
+                'EE': 'Estonia',
+                'IE': 'Ireland',
+                'PT': 'Portugal',
+                'GR': 'Greece',
+                'CY': 'Cyprus',
+                'MT': 'Malta',
+                'LU': 'Luxembourg',
+                'IS': 'Iceland',
+                'AD': 'Andorra',
+                'MC': 'Monaco',
+                'SM': 'San Marino',
+                'VA': 'Vatican City',
+                'LI': 'Liechtenstein'
               };
               
-              return countryCodeMap[countryCode] || countryCode;
+              const result = countryCodeMap[finalCountryCode] || finalCountryCode;
+              console.log('🏆 Final country name result:', result);
+              return result;
             };
             
-            return {
+            const mappedCountry = getCountryName(location.country);
+            
+            const suggestion = {
               type: 'city' as const,
               name: location.name,
-              country: getCountryName(location.country) || 'Unknown',
+              country: mappedCountry || 'Unknown',
               countryCode: location.country || '',
               population: location.population || 0,
               locationType: determineLocationType(location.name, location.population)
             };
+            
+            console.log('📦 Final suggestion object:', suggestion);
+            return suggestion;
           }).filter(Boolean); // Remove null entries
           
           console.log('City suggestions found:', suggestions.length, suggestions);
@@ -381,6 +444,25 @@ export const CountryProvider: React.FC<CountryProviderProps> = ({ children }) =>
         if (data.city && data.city.name) {
           // Convert country code to full country name
           const getCountryName = (countryCode: string) => {
+            if (!countryCode) return 'Unknown';
+            
+            // Convert to string and clean up any "0" characters
+            let cleanCountryCode = countryCode.toString();
+            
+            // Remove any trailing "0" characters
+            cleanCountryCode = cleanCountryCode.replace(/0+$/, '');
+            
+            // Remove any leading "0" characters
+            cleanCountryCode = cleanCountryCode.replace(/^0+/, '');
+            
+            // If the result is empty or too short, try to extract just the letters
+            if (cleanCountryCode.length < 2) {
+              cleanCountryCode = countryCode.toString().replace(/[^A-Za-z]/g, '');
+            }
+            
+            // Ensure we have a valid 2-letter country code
+            const finalCountryCode = cleanCountryCode.length >= 2 ? cleanCountryCode.substring(0, 2).toUpperCase() : cleanCountryCode.toUpperCase();
+            
             const countryCodeMap: { [key: string]: string } = {
               'FR': 'France', 'IT': 'Italy', 'DK': 'Denmark', 'DE': 'Germany', 'ES': 'Spain',
               'GB': 'United Kingdom', 'US': 'United States', 'CA': 'Canada', 'AU': 'Australia',
@@ -393,9 +475,16 @@ export const CountryProvider: React.FC<CountryProviderProps> = ({ children }) =>
               'CD': 'Democratic Republic of the Congo', 'CG': 'Republic of the Congo', 'AO': 'Angola',
               'ZM': 'Zambia', 'ZW': 'Zimbabwe', 'BW': 'Botswana', 'NA': 'Namibia', 'SZ': 'Eswatini',
               'LS': 'Lesotho', 'MG': 'Madagascar', 'MU': 'Mauritius', 'SC': 'Seychelles',
-              'KM': 'Comoros', 'DJ': 'Djibouti', 'SO': 'Somalia', 'ER': 'Eritrea', 'SS': 'South Sudan'
+              'KM': 'Comoros', 'DJ': 'Djibouti', 'SO': 'Somalia', 'ER': 'Eritrea', 'SS': 'South Sudan',
+              'NL': 'Netherlands', 'BE': 'Belgium', 'CH': 'Switzerland', 'AT': 'Austria',
+              'SE': 'Sweden', 'NO': 'Norway', 'FI': 'Finland', 'PL': 'Poland', 'CZ': 'Czech Republic',
+              'HU': 'Hungary', 'RO': 'Romania', 'BG': 'Bulgaria', 'HR': 'Croatia', 'SI': 'Slovenia',
+              'SK': 'Slovakia', 'LT': 'Lithuania', 'LV': 'Latvia', 'EE': 'Estonia', 'IE': 'Ireland',
+              'PT': 'Portugal', 'GR': 'Greece', 'CY': 'Cyprus', 'MT': 'Malta', 'LU': 'Luxembourg',
+              'IS': 'Iceland', 'AD': 'Andorra', 'MC': 'Monaco', 'SM': 'San Marino',
+              'VA': 'Vatican City', 'LI': 'Liechtenstein'
             };
-            return countryCodeMap[countryCode] || countryCode;
+            return countryCodeMap[finalCountryCode] || finalCountryCode;
           };
           
           return [{

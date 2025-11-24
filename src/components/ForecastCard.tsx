@@ -127,20 +127,6 @@ const ForecastCard: React.FC = () => {
         <div className="forecast-description">
           {selectedDay.description}
         </div>
-        <div className="forecast-metrics">
-          <div className="forecast-metric">
-            <span className="metric-icon">💧</span>
-            <span className="metric-text">Humidity: {selectedDay.humidity}%</span>
-          </div>
-          <div className="forecast-metric">
-            <span className="metric-icon">💨</span>
-            <span className="metric-text">Wind: {Math.round(selectedDay.windSpeed * 3.6)} km/h</span>
-          </div>
-          <div className="forecast-metric">
-            <span className="metric-icon">🌧️</span>
-            <span className="metric-text">Precipitation: {Math.round(selectedDay.precipitation * 100)}%</span>
-          </div>
-        </div>
       </div>
       
       <div className="temperature-chart">
@@ -226,6 +212,25 @@ const ForecastCard: React.FC = () => {
               </span>
             ))
           )}
+        </div>
+        
+        {/* Weather metrics below the dates */}
+        <div className="weather-metrics-bottom">
+          <div className="weather-metric-item">
+            <span className="metric-icon">💧</span>
+            <span className="metric-name">Humidity</span>
+            <span className="metric-percentage">{selectedDay.humidity}%</span>
+          </div>
+          <div className="weather-metric-item">
+            <span className="metric-icon">💨</span>
+            <span className="metric-name">Wind</span>
+            <span className="metric-percentage">{Math.round(selectedDay.windSpeed * 3.6)} km/h</span>
+          </div>
+          <div className="weather-metric-item">
+            <span className="metric-icon">🌧️</span>
+            <span className="metric-name">Precipitation</span>
+            <span className="metric-percentage">{Math.round(selectedDay.precipitation * 100)}%</span>
+          </div>
         </div>
       </div>
     </div>
